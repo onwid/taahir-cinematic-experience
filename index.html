@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>taahir agentic OS × supergrok</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            background: #05040f;
+            overflow: hidden;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.04em;
+        }
+
+        .cinematic-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            filter: brightness(0.85) saturate(1.1);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(5,4,15,0.35) 0%, rgba(5,4,15,0.65) 70%);
+            z-index: 2;
+        }
+
+        .main-text {
+            font-size: clamp(2.8rem, 8vw, 6.5rem);
+            line-height: 0.92;
+            font-weight: 700;
+            letter-spacing: -0.06em;
+            text-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .three-d-text {
+            transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            display: inline-block;
+        }
+
+        .glow {
+            text-shadow: 
+                0 0 20px rgba(167, 139, 250, 0.6),
+                0 0 40px rgba(167, 139, 250, 0.3);
+        }
+
+        .interactive-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .mouse-glow {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.12) 0%, transparent 70%);
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 11;
+            transition: transform 0.08s ease-out;
+            mix-blend-mode: screen;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Video -->
+    <video id="bg-video" class="cinematic-video" autoplay muted loop playsinline>
+        <source src="background.mp4" type="video/mp4">
+    </video>
+
+    <!-- Dark Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Main Content -->
+    <div class="relative z-20 min-h-screen flex items-center justify-center px-8">
+        <div class="text-center max-w-6xl">
+            
+            <!-- Subtle top label -->
+            <div class="mb-8">
+                <div class="inline-flex items-center gap-x-2 px-5 py-2 rounded-3xl bg-white/5 border border-white/10 text-sm tracking-[1.5px]">
+                    <div class="w-1.5 h-1.5 bg-violet-400 rounded-full animate-pulse"></div>
+                    <span class="text-white/70 font-medium">THE CINEMATIC LAYER</span>
+                </div>
+            </div>
+
+            <!-- Main 3D Animated Text -->
+            <div class="mb-6">
+                <h1 class="main-text text-white tracking-[-0.065em] leading-none">
+                    <span class="three-d-text">taahir agentic OS</span><br>
+                    <span class="three-d-text text-violet-400">× supergrok</span>
+                </h1>
+            </div>
+
+            <p class="text-2xl text-white/60 max-w-lg mx-auto tracking-tight">
+                One prompt.<br>
+                Infinite visual power.
+            </p>
+
+            <!-- Interactive hint -->
+            <div class="mt-16 flex justify-center">
+                <div onclick="replayVideo()" 
+                     class="cursor-pointer flex items-center gap-x-3 px-6 py-3 rounded-3xl border border-white/20 hover:bg-white/5 transition-all text-sm tracking-widest text-white/60 hover:text-white/90">
+                    <i class="fa-solid fa-play text-xs"></i>
+                    <span>REPLAY CINEMATIC</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Mouse Glow Layer -->
+    <div id="mouse-glow" class="mouse-glow hidden md:block"></div>
+
+    <!-- Bottom bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-30 flex justify-between items-center px-8 py-6 text-xs text-white/40">
+        <div>TAHIR BUILDER OS</div>
+        <div onclick="window.location.href='https://taahir-os-cinematic.vercel.app'" class="cursor-pointer hover:text-white/70 transition-colors">
+            RETURN TO MAIN DEMO →
+        </div>
+    </div>
+
+    <script>
+        // Mouse Glow Effect
+        function initMouseGlow() {
+            const glow = document.getElementById('mouse-glow');
+            if (!glow) return;
+
+            document.addEventListener('mousemove', (e) => {
+                glow.style.left = `${e.clientX - 210}px`;
+                glow.style.top = `${e.clientY - 210}px`;
+                glow.style.opacity = '1';
+            });
+
+            document.addEventListener('mouseleave', () => {
+                glow.style.opacity = '0';
+            });
+        }
+
+        // Replay Video
+        function replayVideo() {
+            const video = document.getElementById('bg-video');
+            if (video) {
+                video.currentTime = 0;
+                video.play();
+            }
+        }
+
+        // Subtle 3D tilt on the main text
+        function initTextTilt() {
+            const text = document.querySelector('.three-d-text');
+            if (!text) return;
+
+            const container = text.parentElement;
+
+            container.addEventListener('mousemove', (e) => {
+                const rect = container.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) - 0.5;
+                const y = ((e.clientY - rect.top) / rect.height) - 0.5;
+
+                text.style.transition = 'transform 0.1s ease-out';
+                text.style.transform = `perspective(700px) rotateX(${y * -12}deg) rotateY(${x * 16}deg) translateZ(25px)`;
+            });
+
+            container.addEventListener('mouseleave', () => {
+                text.style.transition = 'transform 0.8s cubic-bezier(0.23, 1, 0.32, 1)';
+                text.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) translateZ(0)';
+            });
+        }
+
+        function initialize() {
+            initMouseGlow();
+            initTextTilt();
+
+            // Auto-play video with slight delay
+            const video = document.getElementById('bg-video');
+            if (video) {
+                video.play().catch(() => {});
+            }
+
+            // Easter egg: press space to replay
+            document.addEventListener('keydown', (e) => {
+                if (e.key === ' ' || e.key === 'Spacebar') {
+                    e.preventDefault();
+                    replayVideo();
+                }
+            });
+
+            console.log('%c[Taahir Cinematic] Experience initialized with video background + 3D text.', 'color:#64748b');
+        }
+
+        window.onload = initialize;
+    </script>
+</body>
+</html>
